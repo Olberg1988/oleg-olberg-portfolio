@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oleg Olberg | Technology Transformation Leader</title>
+    <meta name="description" content="Senior Technical Project Manager (PMP) specializing in Cloud Transformation, Cybersecurity, AI Adoption, and IT Governance.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP for premium animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050816',
+                        primary: '#0066FF',
+                        secondary: '#00C2FF',
+                        accent: '#00E5A8',
+                        purple: '#7B61FF',
+                        surface: 'rgba(255, 255, 255, 0.03)',
+                        surfaceHover: 'rgba(255, 255, 255, 0.07)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            background-color: #050816;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0066FF 0%, #00C2FF 50%, #7B61FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(0, 194, 255, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) { .bento-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .bento-grid { grid-template-columns: 1fr; } }
+
+        .bento-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 168, 0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .bento-item:hover::before { opacity: 1; }
+        .bento-item:hover {
+            border-color: rgba(0, 229, 168, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .timeline-line {
+            background: linear-gradient(to bottom, #0066FF, #00E5A8);
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+        
+        .glow-dot {
+            width: 8px; height: 8px;
+            background-color: #00E5A8;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00E5A8, 0 0 20px #00E5A8;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 glass-card border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-bold tracking-tight">OLEG <span class="gradient-text">OLBERG</span></div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
+            <a href="#impact" class="hover:text-accent transition-colors">Impact Areas</a>
+            <a href="#dashboard" class="hover:text-accent transition-colors">Dashboard</a>
+            <a href="#journey" class="hover:text-accent transition-colors">Journey</a>
+            <a href="#achievements" class="hover:text-accent transition-colors">Achievements</a>
+        </div>
+        <a href="https://www.linkedin.com/in/oleg-olberg-68b75a193/" target="_blank" class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-sm font-medium transition-all flex items-center gap-2">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+        </a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <canvas id="hero-canvas"></canvas>
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8 animate-fade-in">
+            <div class="glow-dot"></div>
+            <span class="text-sm font-medium text-accent">Available for Strategic Leadership Roles</span>
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+            Technology <br>
+            <span class="gradient-text">Transformation Leader</span>
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+            Bridging Technology, Governance, and Business Execution. 
+            Delivering cloud transformation, cybersecurity programs, and AI adoption across business-critical environments.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#dashboard" class="px-8 py-4 rounded-full bg-gradient-to-r from-primary to-purple text-white font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2">
+                View Transformation Portfolio <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/oleg-olberg-68b75a193/" target="_blank" class="px-8 py-4 rounded-full glass-card text-white font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-5 h-5"></i> Connect on LinkedIn
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 border-y border-white/5 bg-surface">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="gsap-fade-up">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">10+</div>
+            <div class="text-gray-400 text-sm uppercase tracking-wider">Years of Experience</div>
+        </div>
+        <div class="gsap-fade-up">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">3×</div>
+            <div class="text-gray-400 text-sm uppercase tracking-wider">Outstanding Employee Awards</div>
+        </div>
+        <div class="gsap-fade-up">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">8</div>
+            <div class="text-gray-400 text-sm uppercase tracking-wider">Core Transformation Areas</div>
+        </div>
+        <div class="gsap-fade-up">
+            <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">Global</div>
+            <div class="text-gray-400 text-sm uppercase tracking-wider">Cross-functional Collaboration</div>
+        </div>
+    </div>
+</section>
+
+<!-- Impact Areas -->
+<section id="impact" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 gsap-fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Core <span class="gradient-text">Impact Areas</span></h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Strategic execution across the full technology lifecycle, from infrastructure modernization to enterprise governance.</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mb-4 text-primary"><i data-lucide="cloud" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Cloud Transformation</h3>
+            <p class="text-sm text-gray-400">Infrastructure modernization, migration coordination, and operational readiness.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center mb-4 text-accent"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Cybersecurity Governance</h3>
+            <p class="text-sm text-gray-400">Vulnerability remediation, audit readiness, and security framework alignment.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-purple/20 flex items-center justify-center mb-4 text-purple"><i data-lucide="brain-circuit" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">AI Adoption</h3>
+            <p class="text-sm text-gray-400">Responsible AI integration, GitHub Copilot enablement, and governance considerations.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center mb-4 text-secondary"><i data-lucide="activity" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Disaster Recovery</h3>
+            <p class="text-sm text-gray-400">Business continuity planning, structured validation exercises, and resilience.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-orange-500/20 flex items-center justify-center mb-4 text-orange-400"><i data-lucide="scale" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Internal Controls</h3>
+            <p class="text-sm text-gray-400">R&D and IT compliance, control evidence validation, and gap remediation.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center mb-4 text-green-400"><i data-lucide="bar-chart-3" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Technology Finance</h3>
+            <p class="text-sm text-gray-400">IT budget planning, cost analysis, licensing oversight, and financial reporting.</p>
+        </div>
+        <!-- Card 7 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-pink-500/20 flex items-center justify-center mb-4 text-pink-400"><i data-lucide="code-2" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Engineering Enablement</h3>
+            <p class="text-sm text-gray-400">Developer productivity, CI/CD workflows, and modern tooling coordination.</p>
+        </div>
+        <!-- Card 8 -->
+        <div class="glass-card p-6 rounded-2xl gsap-fade-up">
+            <div class="w-12 h-12 rounded-lg bg-yellow-500/20 flex items-center justify-center mb-4 text-yellow-400"><i data-lucide="layers" class="w-6 h-6"></i></div>
+            <h3 class="text-lg font-semibold mb-2">Digital Modernization</h3>
+            <p class="text-sm text-gray-400">Enterprise application evolution and alignment with business requirements.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Transformation Dashboard (Bento Grid) -->
+<section id="dashboard" class="py-24 bg-surface border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-12 gsap-fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Transformation <span class="gradient-text">Dashboard</span></h2>
+            <p class="text-gray-400">A holistic view of technology leadership: connecting execution, governance, and business value.</p>
+        </div>
+        
+        <div class="bento-grid">
+            <div class="bento-item col-span-2 row-span-2 gsap-fade-up">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="globe" class="w-6 h-6 text-primary"></i>
+                    <h3 class="text-xl font-semibold">Enterprise Cloud & Infrastructure</h3>
+                </div>
+                <p class="text-gray-400 mb-4">Leading complex, cross-functional infrastructure programs, including system migrations and work optimizations. Ensuring operational stability while modernizing legacy systems.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs border border-primary/20">Azure</span>
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs border border-primary/20">Migration</span>
+                    <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs border border-primary/20">DevOps</span>
+                </div>
+            </div>
+            
+            <div class="bento-item col-span-2 gsap-fade-up">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="lock" class="w-5 h-5 text-accent"></i>
+                    <h3 class="text-lg font-semibold">Security & Compliance</h3>
+                </div>
+                <p class="text-sm text-gray-400">Collaborating with security teams on audits, vulnerability remediation, and risk assessments. Maintaining structured internal control practices across R&D and IT.</p>
+            </div>
+            
+            <div class="bento-item gsap-fade-up">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="bot" class="w-5 h-5 text-purple"></i>
+                    <h3 class="text-lg font-semibold">AI Initiatives</h3>
+                </div>
+                <p class="text-sm text-gray-400">Generative AI use-case evaluation and cross-functional delivery.</p>
+            </div>
+            
+            <div class="bento-item gsap-fade-up">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="wallet" class="w-5 h-5 text-green-400"></i>
+                    <h3 class="text-lg font-semibold">Tech Finance</h3>
+                </div>
+                <p class="text-sm text-gray-400">Monthly financial/budget reports, forecasting, and strategic decision support.</p>
+            </div>
+            
+            <div class="bento-item col-span-4 gsap-fade-up">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold mb-1">Methodology & Tooling</h3>
+                        <p class="text-sm text-gray-400">Agile, Jira, Monday.com, CI/CD, Mobile Architecture, Stakeholder Management, Program Governance.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="text-center px-4 py-2 rounded-lg bg-white/5 border border-white/10">
+                            <div class="text-2xl font-bold text-accent">PMP</div>
+                            <div class="text-xs text-gray-500">Certified</div>
+                        </div>
+                        <div class="text-center px-4 py-2 rounded-lg bg-white/5 border border-white/10">
+                            <div class="text-2xl font-bold text-secondary">CS50</div>
+                            <div class="text-xs text-gray-500">Harvard</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Executive Journey -->
+<section id="journey" class="py-24 max-w-4xl mx-auto px-6">
+    <div class="text-center mb-16 gsap-fade-up">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Executive <span class="gradient-text">Journey</span></h2>
+        <p class="text-gray-400">A trajectory of increasing responsibility, from business operations to enterprise technology leadership.</p>
+    </div>
+    
+    <div class="relative">
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line transform md:-translate-x-1/2"></div>
+        
+        <!-- Role 1 -->
+        <div class="relative mb-12 md:flex items-center justify-between gsap-fade-up">
+            <div class="hidden md:block w-5/12 text-right pr-8">
+                <h3 class="text-xl font-bold text-white">Senior Technical Project Manager</h3>
+                <p class="text-primary font-medium">Cibus | Pluxee</p>
+                <p class="text-sm text-gray-500 mt-1">Aug 2022 – Present</p>
+            </div>
+            <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-accent border-4 border-dark transform -translate-x-1/2 mt-1.5 md:mt-0 glow-dot"></div>
+            <div class="ml-12 md:ml-0 md:w-5/12 md:pl-8 glass-card p-6 rounded-xl">
+                <div class="md:hidden mb-2">
+                    <h3 class="text-xl font-bold text-white">Senior Technical Project Manager</h3>
+                    <p class="text-primary font-medium">Cibus | Pluxee</p>
+                    <p class="text-sm text-gray-500">Aug 2022 – Present</p>
+                </div>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li class="flex gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i> Lead multiple concurrent end-to-end programs (mobile, web, infrastructure).</li>
+                    <li class="flex gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i> Drive program scope, scheduling, dependencies, and risk management.</li>
+                    <li class="flex gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i> Manage information security projects, audits, and compliance requirements.</li>
+                    <li class="flex gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i> Contribute to generative AI initiatives and cross-functional coordination.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="relative mb-12 md:flex items-center justify-between gsap-fade-up">
+            <div class="ml-12 md:ml-0 md:w-5/12 md:pr-8 md:text-right glass-card p-6 rounded-xl order-1 md:order-1">
+                <div class="md:hidden mb-2">
+                    <h3 class="text-xl font-bold text-white">Project Specialist & IT Support</h3>
+                    <p class="text-secondary font-medium">SMO GROUP (Oximio)</p>
+                    <p class="text-sm text-gray-500">Feb 2020 – Aug 2022</p>
+                </div>
+                <ul class="space-y-2 text-sm text-gray-300 md:flex md:flex-col md:items-end">
+                    <li class="flex gap-2 md:flex-row-reverse"><i data-lucide="check-circle" class="w-4 h-4 text-secondary shrink-0 mt-0.5"></i> Customization of ERP systems and database maintenance.</li>
+                    <li class="flex gap-2 md:flex-row-reverse"><i data-lucide="check-circle" class="w-4 h-4 text-secondary shrink-0 mt-0.5"></i> Managed a team of 10 employees, ensuring resource allocation.</li>
+                    <li class="flex gap-2 md:flex-row-reverse"><i data-lucide="award" class="w-4 h-4 text-yellow-400 shrink-0 mt-0.5"></i> <span class="text-yellow-400 font-medium">Two-Time Outstanding Employee Award Recipient</span></li>
+                </ul>
+            </div>
+            <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-secondary border-4 border-dark transform -translate-x-1/2 mt-1.5 md:mt-0"></div>
+            <div class="hidden md:block w-5/12 pl-8 order-2 md:order-2">
+                <h3 class="text-xl font-bold text-white">Project Specialist & IT Support</h3>
+                <p class="text-secondary font-medium">SMO GROUP (Oximio)</p>
+                <p class="text-sm text-gray-500 mt-1">Feb 2020 – Aug 2022</p>
+            </div>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="relative md:flex items-center justify-between gsap-fade-up">
+            <div class="hidden md:block w-5/12 text-right pr-8">
+                <h3 class="text-xl font-bold text-white">Purchasing Manager</h3>
+                <p class="text-gray-400 font-medium">Kibbutz Ein Hashofet Store</p>
+                <p class="text-sm text-gray-500 mt-1">Oct 2016 – Oct 2019</p>
+            </div>
+            <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-gray-600 border-4 border-dark transform -translate-x-1/2 mt-1.5 md:mt-0"></div>
+            <div class="ml-12 md:ml-0 md:w-5/12 md:pl-8 glass-card p-6 rounded-xl">
+                <div class="md:hidden mb-2">
+                    <h3 class="text-xl font-bold text-white">Purchasing Manager</h3>
+                    <p class="text-gray-400 font-medium">Kibbutz Ein Hashofet Store</p>
+                    <p class="text-sm text-gray-500">Oct 2016 – Oct 2019</p>
+                </div>
+                <p class="text-sm text-gray-300">Established a strong foundation in business operations, financial responsibility, supplier negotiations, and stakeholder management.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievement Wall -->
+<section id="achievements" class="py-24 bg-surface border-y border-white/5">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+        <div class="glass-card p-10 rounded-3xl border border-yellow-500/20 bg-gradient-to-b from-yellow-500/5 to-transparent gsap-fade-up">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-500/10 mb-6">
+                <i data-lucide="trophy" class="w-10 h-10 text-yellow-400"></i>
+            </div>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 text-white">3× Outstanding <span class="text-yellow-400">Employee</span></h2>
+            <p class="text-xl text-gray-300 mb-6 max-w-2xl mx-auto">Recognized across multiple international organizations for professional excellence, execution quality, and leadership.</p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm">
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 flex items-center gap-2">
+                    <i data-lucide="building-2" class="w-4 h-4 text-gray-400"></i> Pluxee / Cibus (1×)
+                </span>
+                <span class="px-4 py-2 rounded-full bg-white/5 border border-white/10 flex items-center gap-2">
+                    <i data-lucide="building-2" class="w-4 h-4 text-gray-400"></i> SMO Group / Oximio (2×)
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-24 max-w-4xl mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-5xl font-bold mb-6 gsap-fade-up">Looking for a leader who can bridge <br><span class="gradient-text">technology, governance, and execution?</span></h2>
+    <p class="text-gray-400 mb-10 text-lg gsap-fade-up">Let's discuss how I can drive transformation and de-risk delivery for your organization.</p>
+    
+    <div class="flex flex-col sm:flex-row gap-4 justify-center gsap-fade-up">
+        <a href="mailto:your.email@example.com" class="px-8 py-4 rounded-full bg-white text-dark font-bold hover:bg-gray-200 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="mail" class="w-5 h-5"></i> Send an Email
+        </a>
+        <a href="https://www.linkedin.com/in/oleg-olberg-68b75a193/" target="_blank" class="px-8 py-4 rounded-full glass-card text-white font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2 border-primary/30">
+            <i data-lucide="linkedin" class="w-5 h-5 text-primary"></i> Connect on LinkedIn
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-8 border-t border-white/5 text-center text-gray-500 text-sm">
+    <p>&copy; 2024 Oleg Olberg. Built with precision and purpose.</p>
+</footer>
+
+<script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+    
+    gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+        gsap.fromTo(element, 
+            { opacity: 0, y: 30 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            }
+        );
+    });
+
+    // Canvas Network Animation
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.5;
+            this.vy = (Math.random() - 0.5) * 0.5;
+            this.size = Math.random() * 2 + 1;
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0 || this.x > width) this.vx *= -1;
+            if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+        draw() {
+            ctx.fillStyle = 'rgba(0, 194, 255, 0.5)';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((p, index) => {
+            p.update();
+            p.draw();
+            for (let j = index + 1; j < particles.length; j++) {
+                const p2 = particles[j];
+                const dx = p.x - p2.x;
+                const dy = p.y - p2.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 150) {
+                    ctx.strokeStyle = `rgba(0, 102, 255, ${0.2 - distance/750})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.stroke();
+                }
+            }
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+</body>
+</html>
